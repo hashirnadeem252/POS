@@ -58,7 +58,9 @@ export async function deleteSale(id) {
 // =========================
 export async function getSaleByInvoiceNumber(invoiceNumber) {
   try {
-    return await api.get(`${BASE}/by-invoice/${invoiceNumber}`);
+    return await api.get(
+      `${BASE}/by-invoice/${encodeURIComponent(String(invoiceNumber).trim())}`
+    );
   } catch (error) {
     if (error.status === 404) return null;
     throw error;

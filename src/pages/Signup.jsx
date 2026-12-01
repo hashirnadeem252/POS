@@ -55,7 +55,10 @@ export default function Signup() {
     if (!form.email.trim()) errs.email = t("authMore.emailRequired");
     else if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = t("authMore.invalidEmail");
     if (!form.password) errs.password = t("authMore.passwordRequired");
-    else if (form.password.length < 6) errs.password = t("authMore.mustSixChars");
+    else if (form.password.length < 12) errs.password = t("authMore.passwordMinLength");
+    else if (new TextEncoder().encode(form.password).length > 72) {
+      errs.password = t("authMore.passwordMaxBytes");
+    }
     if (form.password !== form.confirmPassword) errs.confirmPassword = t("authMore.passwordsMismatch");
     
     setErrors(errs);

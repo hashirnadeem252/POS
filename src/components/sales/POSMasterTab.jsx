@@ -1,6 +1,15 @@
 // components/sales/POSMasterTab.jsx
 import { useState } from "react";
-import { Search, X, Info, Calendar, Clock, Plus, Receipt } from "lucide-react";
+import {
+  Search,
+  X,
+  Info,
+  Calendar,
+  Clock,
+  Plus,
+  Receipt,
+  Package,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import MonthlyStatementModal from "../customers/MonthlyStatementModal";
 import {
@@ -30,6 +39,8 @@ function POSMasterTab({
   mode,
   onQuickAddCustomer,
   onQuickAddSalesPerson,
+  onSearchSales,
+  onShowItems,
 }) {
   const { t, i18n } = useTranslation();
   const [statementCustomer, setStatementCustomer] = useState(null);
@@ -187,6 +198,25 @@ function POSMasterTab({
             i18n.resolvedLanguage?.startsWith("ur") ? "ur-PK" : "en-PK"
           )}
         </div>
+      </div>
+
+      <div className="master-tab-actions">
+        <button
+          type="button"
+          className="master-tab-action master-tab-action-search"
+          onClick={onSearchSales}
+        >
+          <Search size={16} strokeWidth={2.2} />
+          <span>{t("pos.searchSales")}</span>
+        </button>
+        <button
+          type="button"
+          className="master-tab-action master-tab-action-items"
+          onClick={onShowItems}
+        >
+          <Package size={16} strokeWidth={2.2} />
+          <span>{t("pos.items")}</span>
+        </button>
       </div>
 
       {/* Original sale info & Return mode help */}

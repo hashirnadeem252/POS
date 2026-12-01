@@ -1,11 +1,12 @@
 import { useState, useContext, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Sparkles, ArrowRight, ShieldAlert, Clock, X } from "lucide-react";
 import { AuthContext } from "../../contexts/AuthContext";
 import "../../assets/styles/common/TrialBanner.css";
 
 export default function TrialBanner() {
   const { subscription, user, loading } = useContext(AuthContext);
+  const location = useLocation();
   const navigate = useNavigate();
   const [isDismissed, setIsDismissed] = useState(false);
 
@@ -22,6 +23,10 @@ export default function TrialBanner() {
   }, [dismissalKey]);
 
   if (loading || !user || user.role?.toLowerCase() !== "admin") {
+    return null;
+  }
+
+  if (location.pathname.replace(/\/+$/, "") !== "/dashboard") {
     return null;
   }
 
@@ -42,16 +47,16 @@ export default function TrialBanner() {
 
   if (isExpired) {
     return (
-      <div className="trial-banner trial-banner-expired">
+      <div className="trial-banner trial-banner-expired" role="status">
         <div className="trial-banner-content">
-          <div className="trial-banner-icon"><ShieldAlert size={20} /></div>
+          <div className="trial-banner-icon"><ShieldAlert size={18} /></div>
           <div className="trial-banner-text">
-            <h4>Your Trial Has Expired</h4>
-            <p>Your free trial has ended. Upgrade now to restore access to your POS operations.</p>
+            <h4>Your free trial has ended</h4>
+            <p>Choose a plan to restore access to your POS.</p>
           </div>
         </div>
-        <button className="trial-banner-btn btn-expired" onClick={() => navigate("/settings?tab=subscription")}>
-          Upgrade Now <ArrowRight size={16} />
+        <button type="button" className="trial-banner-btn btn-expired" onClick={() => navigate("/settings?tab=subscription")}>
+          View plans <ArrowRight size={15} />
         </button>
       </div>
     );
@@ -62,26 +67,26 @@ export default function TrialBanner() {
   }
 
   let variantClass = "trial-banner-normal";
-  let headline = "You are currently on a Free Trial";
+  let headline = "Free trial active";
   let subtext = `Your trial ends on ${end.toLocaleDateString("en-PK", { month: "short", day: "numeric", year: "numeric" })}.`;
   let Icon = Sparkles;
 
   if (daysLeft <= 3) {
     variantClass = "trial-banner-urgent";
-    headline = `Only ${daysLeft} days left!`;
-    subtext = "Your trial expires soon. Upgrade now to keep your business running smoothly.";
+    headline = `Only ${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`;
+    subtext = "Choose a plan to keep using your POS without interruption.";
     Icon = Clock;
   } else if (daysLeft <= 7) {
     variantClass = "trial-banner-warning";
     headline = `${daysLeft} days remaining`;
-    subtext = "We recommend upgrading soon to ensure uninterrupted access to your POS.";
+    subtext = "Choose a plan before your trial ends to keep using your POS.";
     Icon = Clock;
   }
 
   return (
-    <div className={`trial-banner ${variantClass}`}>
+    <div className={`trial-banner ${variantClass}`} role="status">
       <div className="trial-banner-content">
-        <div className="trial-banner-icon"><Icon size={20} strokeWidth={2} /></div>
+        <div className="trial-banner-icon"><Icon size={18} strokeWidth={2} /></div>
         <div className="trial-banner-text">
           <h4>{headline}</h4>
           <p>{subtext}</p>
@@ -89,10 +94,10 @@ export default function TrialBanner() {
       </div>
       <div className="trial-banner-actions">
         <button type="button" className="trial-banner-dismiss" onClick={handleDismiss} aria-label="Dismiss trial banner" title="Dismiss">
-          <X size={17} /> <span>Dismiss</span>
+          <X size={15} /> <span>Dismiss</span>
         </button>
         <button type="button" className="trial-banner-btn" onClick={() => navigate("/settings?tab=subscription")}>
-          Upgrade Plan <ArrowRight size={16} />
+          View plans <ArrowRight size={15} />
         </button>
       </div>
     </div>

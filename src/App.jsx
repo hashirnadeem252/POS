@@ -124,16 +124,10 @@ function App() {
                 <Route path="/pos" element={<SalesAndReturn />} />
               </Route>
 
-              {/* PROTECTED — DASHBOARD */}
-              <Route element={<ProtectedRoute />}>
-                <Route path="/dashboard" element={<MainLayout />}>
-                  <Route index element={<Dashboard />} />
-                </Route>
-              </Route>
-
-              {/* PROTECTED — MAIN LAYOUT */}
+              {/* PROTECTED — SHARED MAIN LAYOUT */}
               <Route element={<ProtectedRoute />}>
                 <Route element={<MainLayout />}>
+                  <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/products" element={<ProductDefinition />} />
                   <Route path="/products/barcode" element={<ProductBarcode />} />
                   <Route path="/suppliers" element={<SupplierDefinition />} />

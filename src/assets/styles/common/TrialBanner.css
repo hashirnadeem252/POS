@@ -1,62 +1,70 @@
-/* src/assets/styles/common/TrialBanner.css */
-
 .trial-banner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
   border: 1px solid transparent;
-  transition: all 0.3s ease;
-  animation: slideDown 0.4s ease-out;
+  border-radius: 10px;
 }
 
 .trial-banner-content {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
 }
 
 .trial-banner-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  flex: 0 0 34px;
+  border-radius: 9px;
+}
+
+.trial-banner-text {
+  min-width: 0;
 }
 
 .trial-banner-text h4 {
-  margin: 0 0 2px 0;
-  font-size: 14px;
-  font-weight: 700;
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .trial-banner-text p {
   margin: 0;
-  font-size: 13px;
-  opacity: 0.85;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .trial-banner-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex: 0 0 auto;
+  gap: 8px;
 }
 
 .trial-banner-dismiss {
-  background: transparent;
-  border: none;
-  font-size: 13px;
-  font-weight: 600;
-  color: inherit;
-  opacity: 0.6;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 8px;
-  transition: opacity 0.2s;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.65;
+  cursor: pointer;
 }
 
 .trial-banner-dismiss:hover {
@@ -64,104 +72,118 @@
 }
 
 .trial-banner-btn {
-  display: flex;
+  min-height: 36px;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
   cursor: pointer;
-  border: none;
-  transition: all 0.2s;
+  transition: filter 0.15s ease;
 }
 
 .trial-banner-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  filter: brightness(0.94);
 }
 
-/* ===========================
-   VARIANTS
-   =========================== */
+.trial-banner-btn:focus-visible,
+.trial-banner-dismiss:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 
-/* Normal (Days 30 to 8) */
 .trial-banner-normal {
+  color: #334155;
   background: #F8FAFC;
   border-color: #E2E8F0;
-  color: #1E293B;
-}
-.trial-banner-normal .trial-banner-icon {
-  background: #E2E8F0;
-  color: #475569;
-}
-.trial-banner-normal .trial-banner-btn {
-  background: #0F172A;
-  color: white;
 }
 
-/* Warning (Days 7 to 4) */
+.trial-banner-normal .trial-banner-icon {
+  color: #475569;
+  background: #E2E8F0;
+}
+
+.trial-banner-normal .trial-banner-btn {
+  color: #fff;
+  background: var(--color-primary-dark);
+}
+
 .trial-banner-warning {
+  color: #854D0E;
   background: #FFFBEB;
   border-color: #FDE68A;
-  color: #92400E;
 }
+
 .trial-banner-warning .trial-banner-icon {
+  color: #B45309;
   background: #FEF3C7;
-  color: #D97706;
 }
+
 .trial-banner-warning .trial-banner-btn {
-  background: #D97706;
-  color: white;
+  color: #fff;
+  background: #B45309;
 }
 
-/* Urgent (Days 3 to 1) */
 .trial-banner-urgent {
-  background: #FEF2F2;
+  color: #912018;
+  background: #FFF5F5;
   border-color: #FECACA;
-  color: #991B1B;
 }
+
 .trial-banner-urgent .trial-banner-icon {
-  background: #FEE2E2;
-  color: #DC2626;
+  color: #B42318;
+  background: #FEE4E2;
 }
+
 .trial-banner-urgent .trial-banner-btn {
-  background: #DC2626;
-  color: white;
+  color: #fff;
+  background: #B42318;
 }
 
-/* Expired */
 .trial-banner-expired {
-  background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
-  border-color: #FCA5A5;
-  color: #7F1D1D;
-}
-.trial-banner-expired .trial-banner-icon {
-  background: #FECACA;
-  color: #B91C1C;
-}
-.trial-banner-expired .trial-banner-btn.btn-expired {
-  background: #B91C1C;
-  color: white;
+  color: #7A271A;
+  background: #FFF8F7;
+  border-color: #F2D3D0;
 }
 
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.trial-banner-expired .trial-banner-icon {
+  color: #B42318;
+  background: #FEE4E2;
+}
+
+.trial-banner-expired .trial-banner-btn.btn-expired {
+  color: #fff;
+  background: var(--color-primary-dark);
 }
 
 @media (max-width: 768px) {
   .trial-banner {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px;
   }
+
+  .trial-banner-content {
+    flex-basis: 240px;
+  }
+
+  .trial-banner-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .trial-banner-content {
+    flex-basis: 100%;
+  }
+
   .trial-banner-actions {
     width: 100%;
     justify-content: flex-end;

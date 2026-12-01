@@ -1,19 +1,19 @@
 // pages/ResetPassword.jsx
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import AuthLayout from "../components/auth/AuthLayout";
 import PasswordInput from "../components/auth/PasswordInput";
 import AuthButton from "../components/auth/AuthButton";
 import { useTranslation } from "react-i18next";
 
-const API_URL = "https://localhost:7219/api/Auth";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "https://localhost:7219").replace(/\/+$/, "");
+const API_URL = `${API_BASE_URL}/api/Auth`;
 
 export default function ResetPassword() {
   const { t } = useTranslation();
-  const [params] = useSearchParams();
   const navigate = useNavigate();
-  const token = params.get("token") || "";
+  const token = new URLSearchParams(window.location.hash.slice(1)).get("token") || "";
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -99,7 +99,10 @@ export default function ResetPassword() {
   const validate = () => {
     const errs = {};
     if (!password) errs.password = t("authMore.passwordRequired");
-    else if (password.length < 6) errs.password = t("authMore.passwordMinLength");
+    else if (password.length < 12) errs.password = t("authMore.passwordMinLength");
+    else if (new TextEncoder().encode(password).length > 72) {
+      errs.password = t("authMore.passwordMaxBytes");
+    }
     if (!confirm) errs.confirm = t("authMore.confirmPasswordRequired");
     else if (password !== confirm) errs.confirm = t("authMore.passwordsMismatch");
     setErrors(errs);
@@ -125,6 +128,11 @@ export default function ResetPassword() {
         throw new Error(json?.message || t("authMore.resetFailed"));
       }
 
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
       setDone(true);
     } catch (err) {
       setFormError(err.message || t("authMore.resetFailed"));

@@ -7,7 +7,8 @@ import AuthInput from "../components/auth/AuthInput";
 import AuthButton from "../components/auth/AuthButton";
 import { useTranslation } from "react-i18next";
 
-const API_URL = "https://localhost:7219/api/Auth";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "https://localhost:7219").replace(/\/+$/, "");
+const API_URL = `${API_BASE_URL}/api/Auth`;
 
 export default function ForgotPassword() {
   const { t } = useTranslation();

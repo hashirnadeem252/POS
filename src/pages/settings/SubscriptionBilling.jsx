@@ -49,7 +49,7 @@ export default function SubscriptionBilling() {
   let alertText = `You have ${daysLeft} days left in your trial.`;
   if (isExpired) {
     alertClass = "trial-alert-danger";
-    alertText = "Your trial has expired. Please upgrade to continue using the POS.";
+    alertText = "Your free trial has ended. Choose a plan to restore access to your POS.";
   } else if (daysLeft <= 7) {
     alertClass = "trial-alert-warning";
     alertText = `Only ${daysLeft} days left! Please upgrade soon.`;

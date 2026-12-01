@@ -2,6 +2,8 @@
 @import './variables.css';
 
 .dashboard {
+  width: 100%;
+  min-width: 0;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -82,7 +84,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -91,6 +93,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   padding: 20px;
   cursor: pointer;
   border-right: 1px solid var(--color-border-light);
@@ -148,8 +151,9 @@
    ======================================== */
 .dashboard-charts {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 24px;
+  min-width: 0;
 }
 
 .chart-card {
@@ -160,6 +164,7 @@
   border: 1px solid var(--color-border-light);
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .chart-card h3 {
@@ -184,6 +189,12 @@
   position: relative;
   flex: 1;
   min-height: 280px;
+  min-width: 0;
+  width: 100%;
+}
+
+.chart-container canvas {
+  max-width: 100%;
 }
 
 .chart-empty {
@@ -391,10 +402,10 @@
   .hero-metric { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
   .hero-metric:last-child { border-bottom: none; }
   
-  .metric-strip { grid-template-columns: repeat(3, 1fr); }
+  .metric-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .metric-item:nth-child(3) { border-right: none; }
   
-  .dashboard-charts { grid-template-columns: 1fr; }
+  .dashboard-charts { grid-template-columns: minmax(0, 1fr); }
   .dashboard-grid { grid-template-columns: 1fr; }
 }
 
@@ -403,7 +414,9 @@
   
   .hero-value { font-size: 26px; }
   
-  .metric-strip { grid-template-columns: repeat(2, 1fr); }
+  .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric-item:nth-child(2) { border-right: none; }
   .metric-item { padding: 16px; }
+  .metric-item > div { min-width: 0; }
+  .metric-label { white-space: normal; }
 }

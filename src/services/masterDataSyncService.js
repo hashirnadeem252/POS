@@ -45,6 +45,49 @@ const masterDataLoaders = [
   { entity: "units", store: STORES.UNITS, load: getUnits },
 ];
 
+const masterDataStores = [
+  STORES.PRODUCTS,
+  ...masterDataLoaders.map(({ store }) => store),
+];
+
+async function getPersistedLastSyncedAt(tenantId) {
+  const timestamps = await Promise.all(
+    masterDataStores.map((store) =>
+      masterDataCache.lastSyncedAt(store, tenantId)
+    )
+  );
+  const timestampValues = timestamps.map((timestamp) =>
+    timestamp ? Date.parse(timestamp) : NaN
+  );
+
+  if (timestampValues.some((timestamp) => !Number.isFinite(timestamp))) {
+    return null;
+  }
+
+  return new Date(Math.min(...timestampValues));
+}
+
+export async function isMasterDataCacheFresh(
+  tenantId = requireCurrentAuthTenantId(),
+  intervalMinutes = SYNC_INTERVAL_MINUTES
+) {
+  const normalizedTenantId = normalizeTenantId(tenantId);
+  if (!normalizedTenantId) {
+    throw new Error("A valid shop ID is required to check master-data freshness.");
+  }
+
+  const intervalMs =
+    (Number.isFinite(intervalMinutes) && intervalMinutes > 0
+      ? intervalMinutes
+      : SYNC_INTERVAL_MINUTES) *
+    60 *
+    1000;
+  const lastSyncedAt = await getPersistedLastSyncedAt(normalizedTenantId);
+  const age = lastSyncedAt ? Date.now() - lastSyncedAt.getTime() : NaN;
+
+  return Number.isFinite(age) && age >= 0 && age < intervalMs;
+}
+
 function publishSyncStatus(tenantId, status, error = null) {
   const lastSyncedAt = lastSyncedAtByTenant.get(tenantId) || null;
   const detail = { tenantId, status, lastSyncedAt, error };
@@ -252,22 +295,56 @@ export function startMasterDataAutoSync(
     60 *
     1000;
 
-  const syncWhenAvailable = () => {
+  let freshnessCheckPromise = null;
+  const syncWhenAvailable = async () => {
     if (
       typeof navigator === "undefined" ||
       !navigator.onLine ||
       document.visibilityState === "hidden" ||
-      getCurrentAuthTenantId() !== normalizedTenantId ||
-      ((lastSyncedAtByTenant.get(normalizedTenantId)) &&
-        Date.now() - lastSyncedAtByTenant.get(normalizedTenantId).getTime() <
-          intervalMs)
+      getCurrentAuthTenantId() !== normalizedTenantId
     ) {
       return;
     }
 
-    refreshMasterData(normalizedTenantId).catch((error) => {
-      console.error("[masterDataSync] Scheduled master-data sync failed:", error);
-    });
+    const lastSyncedAt = lastSyncedAtByTenant.get(normalizedTenantId);
+    if (lastSyncedAt && Date.now() - lastSyncedAt.getTime() < intervalMs) {
+      return;
+    }
+
+    try {
+      if (!freshnessCheckPromise) {
+        freshnessCheckPromise = getPersistedLastSyncedAt(normalizedTenantId);
+      }
+      const persistedLastSyncedAt = await freshnessCheckPromise;
+
+      if (
+        getCurrentAuthTenantId() !== normalizedTenantId ||
+        activeTenantId !== normalizedTenantId
+      ) {
+        return;
+      }
+
+      const age = persistedLastSyncedAt
+        ? Date.now() - persistedLastSyncedAt.getTime()
+        : NaN;
+      if (Number.isFinite(age) && age >= 0 && age < intervalMs) {
+        lastSyncedAtByTenant.set(normalizedTenantId, persistedLastSyncedAt);
+        return;
+      }
+    } catch (error) {
+      console.error("[masterDataSync] Could not check cached data freshness:", error);
+    } finally {
+      freshnessCheckPromise = null;
+    }
+
+    if (
+      getCurrentAuthTenantId() === normalizedTenantId &&
+      activeTenantId === normalizedTenantId
+    ) {
+      refreshMasterData(normalizedTenantId).catch((error) => {
+        console.error("[masterDataSync] Scheduled master-data sync failed:", error);
+      });
+    }
   };
 
   const handleOnline = () => syncWhenAvailable();

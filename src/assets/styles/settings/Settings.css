@@ -274,9 +274,9 @@
 }
 
 .trial-alert-danger {
-  background: #FEF2F2;
-  color: #991B1B;
-  border: 1px solid #FCA5A5;
+  background: #FFF8F7;
+  color: #7A271A;
+  border: 1px solid #F2D3D0;
 }
 
 /* Plan Card */
@@ -472,6 +472,12 @@
     padding: 10px 14px;
     font-size: 13px;
   }
+
+  .settings-save-bar {
+    bottom: -16px;
+    margin: 0 -16px -16px;
+    padding: 12px 16px;
+  }
 }
 @media (max-width: 900px) {
   .settings-financial-grid {
@@ -514,12 +520,6 @@
   .settings-span-full,
   .settings-checkbox {
     grid-column: auto;
-  }
-
-  .settings-save-bar {
-    bottom: -16px;
-    margin: 0 -16px -16px;
-    padding: 12px 16px;
   }
 
   .settings-save-bar > span {

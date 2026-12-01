@@ -253,8 +253,16 @@
 }
 
 .customers-ledger-table .ledger-action-cell {
-  width: 180px;
+  width: 290px;
   text-align: right;
+  white-space: nowrap;
+}
+
+.ledger-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .ledger-customer-name {

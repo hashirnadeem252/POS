@@ -1,17 +1,4 @@
-/* ==========================================================================
-   POSScreen.responsive.css   (replaces SalesAndReturn.responsive.css)
-
-   LOAD ORDER (last one wins):
-     1. SalesAndReturn.css
-     2. POSScreen.css
-     3. POSBottomActions.css      <- bottom bar (already sent)
-     4. POSScreen.responsive.css  <- this file, LAST
-
-   It forces one layout (CSS grid) so it works no matter which of the first
-   two stylesheets is active, and fixes conflicts between them.
-   Needs in index.html:
-   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-   ========================================================================== */
+/* Responsive layout rules loaded after SalesAndReturn.css. */
 
 /* ---------- 1. Base: one container, one layout ---------- */
 
@@ -41,7 +28,7 @@
 /* Main area is a 2-column grid: [left panel | cart] */
 .pos-three-column {
     display: grid;
-    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    grid-template-columns: minmax(320px, 35%) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     gap: 12px;
     flex: 1;
@@ -103,8 +90,208 @@
     overscroll-behavior: contain;
 }
 
+.master-tab-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e8edf2;
+}
+
+.master-tab-action {
+    min-width: 0;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #dce5eb;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #334155;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.master-tab-action:hover {
+    transform: translateY(-1px);
+}
+
+.master-tab-action-search:hover {
+    border-color: #99c9c4;
+    background: #f0fdfa;
+    color: #0f766e;
+}
+
+.master-tab-action-items {
+    border-color: var(--color-primary, #0d9488);
+    background: var(--color-primary, #0d9488);
+    color: #fff;
+}
+
+.master-tab-action-items:hover {
+    border-color: var(--color-primary-dark, #0f766e);
+    background: var(--color-primary-dark, #0f766e);
+    color: #fff;
+}
+
 .search-results {
     max-width: 100%;
+}
+
+.cart-item-product {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-item-expand-toggle {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #bfe7e2;
+    border-radius: 8px;
+    background: #effaf8;
+    color: var(--color-primary-dark, #0f766e);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.cart-item-product-info {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.cart-item-discount-indicator {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #b9e8d2;
+    border-radius: 50%;
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.cart-item-expand-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-primary, #0d9488);
+}
+
+.cart-item-expand-toggle:focus-visible,
+.cart-item-tool:focus-visible {
+    outline: 3px solid rgba(13, 148, 136, 0.28);
+    outline-offset: 2px;
+}
+
+.cart-item-expand-toggle.expanded {
+    border-color: var(--color-primary, #0d9488);
+    background: var(--color-primary, #0d9488);
+    color: #fff;
+}
+
+.cart-item-details-row td {
+    padding: 8px 12px !important;
+    background: #f7fafb;
+}
+
+.cart-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e4ecef;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.cart-item-tool-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cart-item-tool {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.cart-item-tool:hover:not(:disabled) {
+    border-color: #99c9c4;
+    background: #f0fdfa;
+    color: #0f766e;
+}
+
+.cart-item-tool.applied {
+    border-color: #b9e8d2;
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.cart-item-tool:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.cart-item-tool-value {
+    padding-left: 7px;
+    border-left: 1px solid currentColor;
+    font-variant-numeric: tabular-nums;
+}
+
+.cart-item-discount-editor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #edf1f4;
+}
+
+.cart-item-discount-editor label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    color: #263746;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.cart-item-discount-editor label small,
+.cart-item-details-hint {
+    color: #718096;
+    font-size: 11px;
+}
+
+.cart-item-discount-input {
+    width: 130px;
+    height: 36px;
+    text-align: right;
 }
 
 .search-with-button {
@@ -142,9 +329,16 @@
     .mode-btn,
     .left-tabs .tab-btn,
     .return-option-btn,
+    .master-tab-action,
     .btn,
     .page-btn {
         min-height: 44px;
+    }
+
+    .cart-item-expand-toggle {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
     }
 
     .left-tabs .tab-btn {
@@ -208,7 +402,7 @@
 /* ---------- 3. Large desktop ---------- */
 @media (min-width: 1600px) {
     .pos-three-column {
-        grid-template-columns: 380px minmax(0, 1fr);
+        grid-template-columns: minmax(320px, 35%) minmax(0, 1fr);
     }
 
     .items-grid {
@@ -224,7 +418,7 @@
 /* ---------- 4. Small desktop / tablet landscape ---------- */
 @media (max-width: 1200px) {
     .pos-three-column {
-        grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+        grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
     }
 
     .cart-table {
@@ -235,6 +429,7 @@
 /* ---------- 5. Tablet / below 992px: stacked, page-style scroll ---------- */
 @media (max-width: 992px) {
     .pos-header {
+        display: flex;
         flex-wrap: wrap;
         gap: 8px;
     }
@@ -243,6 +438,10 @@
         order: 3;
         width: 100%;
         justify-content: center;
+    }
+
+    .pos-header-right {
+        margin-left: auto;
     }
 
     /* The middle area scrolls as a single page: items on top, cart below */
@@ -256,6 +455,7 @@
     }
 
     .pos-left {
+        height: 48dvh;
         max-height: 48dvh;
     }
 
@@ -362,6 +562,17 @@
         padding: 10px 12px;
     }
 
+    .master-tab-actions {
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .master-tab-action {
+        gap: 6px;
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
     .items-tab {
         padding: 8px;
     }
@@ -402,6 +613,28 @@
     .cart-table thead th,
     .cart-table tbody td {
         padding: 6px 8px;
+    }
+
+    .cart-item-details-row td {
+        padding: 6px 8px !important;
+    }
+
+    .cart-item-details {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .cart-item-discount-editor {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .cart-item-discount-editor label {
+        flex-basis: 100%;
+    }
+
+    .cart-item-discount-input {
+        width: 100px;
     }
 
     .cart-footer {

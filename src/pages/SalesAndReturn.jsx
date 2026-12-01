@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Package, UserRound } from "lucide-react";
 
 import { notify } from "../utils/notify";
-import { getSales } from "../services/SaleDefinition/saleService";
+import { getSaleByInvoiceNumber } from "../services/SaleDefinition/saleService";
 import { usePosMasterData } from "../hooks/pos/usePosMasterData";
 import { STORES } from "../services/indexdb/db";
 import { masterDataCache } from "../services/indexdb/masterDataCache";
@@ -30,10 +30,7 @@ import QuickAddModal from "../components/sales/QuickAddModal";
 import { useTranslation } from "react-i18next";
 
 import "../assets/styles/sales/SalesAndReturn.css";
-
-function getInvoiceNumber(sale) {
-  return sale.invoiceNumber ?? sale.InvoiceNumber ?? sale.invoiceNo ?? sale.InvoiceNo ?? "";
-}
+import "../assets/styles/sales/POSScreen.css";
 
 function SalesAndReturn() {
   const { t } = useTranslation();
@@ -67,7 +64,6 @@ function SalesAndReturn() {
 
   const [returnInvoiceNumber, setReturnInvoiceNumber] = useState("");
   const [searchingSale, setSearchingSale] = useState(false);
-  const [allSales, setAllSales] = useState([]);
 
   const [showProductModal, setShowProductModal] = useState(false);
   const [cachedCategories, setCachedCategories] = useState({
@@ -380,25 +376,6 @@ function SalesAndReturn() {
 
 
   // ═══════════════════════════════════════════════
-  // LOAD ALL SALES
-  // ═══════════════════════════════════════════════
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const sales = await getSales();
-        if (!cancelled && sales) setAllSales(sales);
-      } catch (error) {
-        console.error("Error loading sales:", error);
-        if (!cancelled) setAllSales([]);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  // ═══════════════════════════════════════════════
   // HANDLERS
   // ═══════════════════════════════════════════════
   const handleConfirmAction = () => {
@@ -453,17 +430,10 @@ function SalesAndReturn() {
       notify.warning("Please enter a sale invoice number");
       return;
     }
-    if (allSales.length === 0) {
-      notify.warning("No sales data loaded");
-      return;
-    }
 
     setSearchingSale(true);
     try {
-      const term = returnInvoiceNumber.trim().toLowerCase();
-      const found = allSales.find(
-        (sale) => String(getInvoiceNumber(sale)).toLowerCase() === term
-      );
+      const found = await getSaleByInvoiceNumber(returnInvoiceNumber.trim());
 
       if (!found) {
         notify.warning(`Sale "${returnInvoiceNumber}" not found`);
@@ -658,8 +628,10 @@ function SalesAndReturn() {
                 setShowSalesPersonModal={setShowSalesPersonModal}
                 setShowCustomerModal={setShowCustomerModal}
                   onQuickAddCustomer={() => setQuickAddType("customer")}
-  onQuickAddSalesPerson={() => setQuickAddType("salesperson")}
+                  onQuickAddSalesPerson={() => setQuickAddType("salesperson")}
                 mode={mode}
+                  onSearchSales={() => setShowSalesSearch(true)}
+                  onShowItems={() => setActiveTab("items")}
               />
             )}
 

@@ -5,6 +5,7 @@ const REFRESH_KEY = "pos_refresh_token";
 const USER_KEY = "pos_auth_user";
 
 let refreshPromise = null;
+const inFlightGetRequests = new Map();
 
 async function doRefresh(expectedAccessToken, expectedRefreshToken) {
   const refreshToken = localStorage.getItem(REFRESH_KEY);
@@ -77,7 +78,7 @@ function refreshAccessToken(expectedAccessToken, expectedRefreshToken) {
   return promise;
 }
 
-export async function apiRequest(path, options = {}) {
+async function executeApiRequest(path, options = {}) {
   const url = path.startsWith("http")
     ? path
     : `${API_BASE}${path}`;
@@ -172,11 +173,12 @@ export async function apiRequest(path, options = {}) {
       ""
     ).toLowerCase();
 
-    if (
-      message.includes("trial has expired") &&
-      !window.location.pathname.includes("/billing")
-    ) {
-      window.location.href = "/billing";
+    const isSubscriptionSettings =
+      window.location.pathname === "/settings" &&
+      new URLSearchParams(window.location.search).get("tab") === "subscription";
+
+    if (message.includes("trial has expired") && !isSubscriptionSettings) {
+      window.location.href = "/settings?tab=subscription";
     }
   }
 
@@ -202,6 +204,41 @@ export async function apiRequest(path, options = {}) {
   }
 
   return json;
+}
+
+export function apiRequest(path, options = {}) {
+  const method = String(options.method || "GET").toUpperCase();
+  if (method !== "GET" || options.signal || options.body !== undefined) {
+    return executeApiRequest(path, options);
+  }
+
+  const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+  const token = localStorage.getItem(ACCESS_KEY) || "";
+  const requestOptions = JSON.stringify({
+    headers: options.headers || {},
+    cache: options.cache || "default",
+    credentials: options.credentials || "same-origin",
+    mode: options.mode || "cors",
+    redirect: options.redirect || "follow",
+    referrer: options.referrer || "",
+    referrerPolicy: options.referrerPolicy || "",
+    integrity: options.integrity || "",
+    keepalive: options.keepalive || false,
+  });
+  const requestKey = `${token}\n${url}\n${requestOptions}`;
+  const existingRequest = inFlightGetRequests.get(requestKey);
+  if (existingRequest) return existingRequest;
+
+  const request = executeApiRequest(path, options);
+  inFlightGetRequests.set(requestKey, request);
+  const clearRequest = () => {
+    if (inFlightGetRequests.get(requestKey) === request) {
+      inFlightGetRequests.delete(requestKey);
+    }
+  };
+  request.then(clearRequest, clearRequest);
+
+  return request;
 }
 
 export const api = {

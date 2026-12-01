@@ -11,6 +11,7 @@ import {
 } from "../../services/ProductDefinition/productService";
 import {
   MASTER_DATA_UPDATED_EVENT,
+  isMasterDataCacheFresh,
   refreshMasterData,
 } from "../../services/masterDataSyncService";
 import { getAuthTenantId, getCurrentAuthTenantId } from "../../utils/authTenant";
@@ -108,13 +109,28 @@ export function usePosMasterData() {
         navigator.onLine &&
         (!productsData.length || !customersData.length || !personsData.length)
       ) {
+        let cacheIsFresh = false;
         try {
-          const synced = await refreshMasterData(tenantId);
-          productsData = synced.products || productsData;
-          customersData = synced.customers || customersData;
-          personsData = synced.salesPersons || personsData;
+          cacheIsFresh = await isMasterDataCacheFresh(tenantId);
         } catch (error) {
-          console.error("[usePosMasterData] Initial master-data sync failed:", error);
+          console.error(
+            "[usePosMasterData] Could not verify cached master-data freshness:",
+            error
+          );
+        }
+
+        if (!cacheIsFresh) {
+          try {
+            const synced = await refreshMasterData(tenantId);
+            productsData = synced.products || productsData;
+            customersData = synced.customers || customersData;
+            personsData = synced.salesPersons || personsData;
+          } catch (error) {
+            console.error(
+              "[usePosMasterData] Initial master-data sync failed:",
+              error
+            );
+          }
         }
       }
 

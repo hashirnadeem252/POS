@@ -192,24 +192,26 @@ export default function CustomersLedger() {
                     <td className={`ledger-number-cell ${balance > 0 ? "ledger-balance-due" : "ledger-balance-clear"}`}>
                       {formatCurrency(balance)}
                     </td>
-                    <td className="ledger-action-cell" style={{ display: "flex", gap: "8px", justifyContent: "flex-end" }}>
-                      <button
-                        onClick={() => setStatementCustomer(customer)}
-                        className="btn btn-outline ledger-payment-button"
-                        title="View Monthly Khata Statement"
-                        style={{ color: "var(--color-primary)", borderColor: "var(--color-primary)" }}
-                      >
-                        <Receipt size={15} /> View Bill
-                      </button>
+                    <td className="ledger-action-cell">
+                      <div className="ledger-action-buttons">
+                        <button
+                          onClick={() => setStatementCustomer(customer)}
+                          className="btn btn-outline ledger-payment-button"
+                          title="View Monthly Khata Statement"
+                          style={{ color: "var(--color-primary)", borderColor: "var(--color-primary)" }}
+                        >
+                          <Receipt size={15} /> View Bill
+                        </button>
 
-                      <button
-                        onClick={() => setSelectedCustomer(customer)}
-                        className="btn btn-primary ledger-payment-button"
-                        disabled={balance <= 0}
-                      >
-                        <ArrowDownToLine size={15} />
-                        Receive Payment
-                      </button>
+                        <button
+                          onClick={() => setSelectedCustomer(customer)}
+                          className="btn btn-primary ledger-payment-button"
+                          disabled={balance <= 0}
+                        >
+                          <ArrowDownToLine size={15} />
+                          Receive Payment
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

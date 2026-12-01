@@ -1,4 +1,5 @@
 // components/sales/POSCart.jsx
+import { Fragment, useState } from "react";
 import {
   ShoppingCart,
   RotateCcw,
@@ -8,6 +9,7 @@ import {
   Trash2,
   Minus,
   Plus,
+  Percent,
 } from "lucide-react";
 import POSCartTotals from "./POSCartTotals";
 import { useTranslation } from "react-i18next";
@@ -33,6 +35,26 @@ function POSCart({
 }) {
   const { t } = useTranslation();
   const { formatCurrency } = useSettings();
+  const [expandedItems, setExpandedItems] = useState(() => new Set());
+  const [discountEditorKey, setDiscountEditorKey] = useState(null);
+
+  const toggleItemOptions = (rowKey) => {
+    const isClosing = expandedItems.has(rowKey);
+    setExpandedItems((current) => {
+      const next = new Set(current);
+      if (isClosing) {
+        next.delete(rowKey);
+      } else {
+        next.add(rowKey);
+      }
+      return next;
+    });
+    if (isClosing) {
+      setDiscountEditorKey((current) =>
+        current === rowKey ? null : current
+      );
+    }
+  };
 
   return (
     <div className="pos-center">
@@ -95,7 +117,6 @@ function POSCart({
                 <th>Code</th>
                 <th>Qty</th>
                 <th>Type</th>
-                <th>{t("pos.discount")}</th>
                 <th>Total</th>
                 <th></th>
               </tr>
@@ -118,28 +139,62 @@ function POSCart({
                 // ✅ Sale badge should be clickable only when toggling makes sense
                 const canToggleSaleBadge = isLockedInvoiceSale && !isVoided;
 
+                const rowKey = `${item.saleDetailId || 0}-${item.productId}-${index}`;
+                const isExpanded = expandedItems.has(rowKey);
+                const hasDiscount = Number(item.discount) > 0;
+                const isDiscountEditorOpen = discountEditorKey === rowKey;
+
                 return (
-                  <tr key={index} className={isVoided ? "voided-row" : ""}>
-                    <td className="cell-index">{index + 1}</td>
+                  <Fragment key={rowKey}>
+                    <tr className={isVoided ? "voided-row" : ""}>
+                      <td className="cell-index">{index + 1}</td>
 
-                    <td className="cell-product">
-                      <span
-                        className={`item-name ${
-                          isReturnItem
-                            ? "return-item-text"
-                            : isExchangeItem
-                            ? "exchange-item-text"
-                            : ""
-                        }`}
-                      >
-                        {item.productName || `Product ${item.productId}`}
-                      </span>
-                      {isVoided && <span className="void-badge">VOID</span>}
-                    </td>
+                      <td className="cell-product">
+                        <div className="cart-item-product">
+                          <button
+                            type="button"
+                            className={`cart-item-expand-toggle${isExpanded ? " expanded" : ""}`}
+                            onClick={() => toggleItemOptions(rowKey)}
+                            aria-label={`${t(isExpanded ? "pos.hideItemOptions" : "pos.showItemOptions")}: ${item.productName || `Product ${item.productId}`}`}
+                            aria-expanded={isExpanded}
+                            aria-controls={`cart-item-options-${index}`}
+                            title={t(isExpanded ? "pos.hideItemOptions" : "pos.showItemOptions")}
+                          >
+                            {isExpanded ? (
+                              <Minus size={15} strokeWidth={2.5} />
+                            ) : (
+                              <Plus size={15} strokeWidth={2.5} />
+                            )}
+                          </button>
+                          <div className="cart-item-product-info">
+                            <span
+                              className={`item-name ${
+                                isReturnItem
+                                  ? "return-item-text"
+                                  : isExchangeItem
+                                  ? "exchange-item-text"
+                                  : ""
+                              }`}
+                            >
+                              {item.productName || `Product ${item.productId}`}
+                            </span>
+                            {hasDiscount && (
+                              <span
+                                className="cart-item-discount-indicator"
+                                title={`${t("pos.discount")}: ${formatCurrency(item.discount)}`}
+                                aria-label={`${t("pos.discount")}: ${formatCurrency(item.discount)}`}
+                              >
+                                <Percent size={11} strokeWidth={2.5} />
+                              </span>
+                            )}
+                            {isVoided && <span className="void-badge">VOID</span>}
+                          </div>
+                        </div>
+                      </td>
 
-                    <td>
-                      <span className="item-code">{item.productCode}</span>
-                    </td>
+                      <td>
+                        <span className="item-code">{item.productCode}</span>
+                      </td>
 
                     {/* Quantity column */}
                     <td>
@@ -270,20 +325,6 @@ function POSCart({
                       )}
                     </td>
 
-                    {/* Discount */}
-                    <td>
-                      <input
-                        type="number"
-                        className="input-sm"
-                        value={item.discount}
-                        onChange={(e) =>
-                          updateDiscount(index, e.target.value)
-                        }
-                        step="0.01"
-                        disabled={isVoided || isReturnItem}
-                      />
-                    </td>
-
                     {/* Total */}
                     <td
                       className={`item-total ${
@@ -318,8 +359,71 @@ function POSCart({
                           <Trash2 size={14} strokeWidth={2} />
                         </button>
                       )}
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                    {isExpanded && (
+                      <tr
+                        id={`cart-item-options-${index}`}
+                        className="cart-item-details-row"
+                      >
+                        <td colSpan={7}>
+                          <div className="cart-item-details">
+                            <div className="cart-item-tool-actions">
+                              <button
+                                type="button"
+                                className={`cart-item-tool${hasDiscount ? " applied" : ""}`}
+                                onClick={() =>
+                                  setDiscountEditorKey((current) =>
+                                    current === rowKey ? null : rowKey
+                                  )
+                                }
+                                aria-expanded={isDiscountEditorOpen}
+                                disabled={isVoided || isReturnItem}
+                              >
+                                <Percent size={14} strokeWidth={2.2} />
+                                <span>
+                                  {t(
+                                    hasDiscount
+                                      ? "pos.editItemDiscount"
+                                      : "pos.applyItemDiscount"
+                                  )}
+                                </span>
+                                {hasDiscount && (
+                                  <span className="cart-item-tool-value">
+                                    {formatCurrency(item.discount)}
+                                  </span>
+                                )}
+                              </button>
+                            </div>
+                            {isDiscountEditorOpen && (
+                              <div className="cart-item-discount-editor">
+                                <label htmlFor={`cart-item-discount-${index}`}>
+                                  {t("pos.discount")}
+                                  <small>{t("pos.lineDiscount")}</small>
+                                </label>
+                                <input
+                                  id={`cart-item-discount-${index}`}
+                                  type="number"
+                                  className="input-sm cart-item-discount-input"
+                                  value={item.discount}
+                                  onChange={(e) =>
+                                    updateDiscount(index, e.target.value)
+                                  }
+                                  step="0.01"
+                                  min="0"
+                                  aria-label={`${t("pos.discount")} for ${item.productName || `Product ${item.productId}`}`}
+                                  disabled={isVoided || isReturnItem}
+                                />
+                                <span className="cart-item-details-hint">
+                                  {t("pos.perItemLine")}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 );
               })}
             </tbody>
