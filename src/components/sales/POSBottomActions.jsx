@@ -14,8 +14,15 @@ function POSBottomActions({
   processReturn,
   handleHold,
   onOpenHeldSales,
+  isModalOpen = false,
 }) {
   const { t } = useTranslation();
+  const canProcessSale = cartItems.some(
+    (item) =>
+      !item.isVoid &&
+      item.itemType !== "return" &&
+      Number(item.quantity) > 0
+  );
   const canProcessReturn = cartItems.some(
     (item) =>
       !item.isVoid &&
@@ -26,19 +33,20 @@ function POSBottomActions({
   // Keyboard Shortcuts for Cashiers
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (mode === "sale") {
-        if (e.key === "F1") {
-          e.preventDefault();
-          processTransaction("Cash");
-        } else if (e.key === "F2") {
-          e.preventDefault();
-          processTransaction("Card/QR");
-        }
+      if (mode !== "sale" || (e.key !== "F1" && e.key !== "F2")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+
+      e.preventDefault();
+      if (!canProcessSale || isModalOpen || e.repeat) return;
+      if (e.key === "F1") {
+        processTransaction("Cash");
+      } else if (e.key === "F2") {
+        processTransaction("Card/QR");
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mode, processTransaction]);
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [mode, canProcessSale, isModalOpen, processTransaction]);
 
   return (
     <div className="pos-bottom">
@@ -112,24 +120,33 @@ function POSBottomActions({
           ) : (
             <>
             <button
+              type="button"
               className="btn"
               onClick={() => processTransaction("Credit")}
+              disabled={!canProcessSale}
+              title={canProcessSale ? t("pos.udhaar") : t("pos.paymentRequiresItems")}
               style={{ background: "#F59E0B", borderColor: "#F59E0B", color: "#fff" }}
             >
               <Clock size={20} /> {t("pos.udhaar")}
             </button>
 
             <button
+              type="button"
               className="btn btn-primary"
               onClick={() => processTransaction("Card/QR")}
+              disabled={!canProcessSale}
+              title={canProcessSale ? t("pos.digital") : t("pos.paymentRequiresItems")}
               style={{ background: "#1E293B", borderColor: "#1E293B" }}
             >
               <CreditCard size={20} /> {t("pos.digital")}
             </button>
             
             <button
+              type="button"
               className="btn btn-success"
               onClick={() => processTransaction("Cash")}
+              disabled={!canProcessSale}
+              title={canProcessSale ? t("pos.payCash") : t("pos.paymentRequiresItems")}
               style={{ background: "var(--color-primary)", borderColor: "var(--color-primary)" }}
             >
               <Banknote size={22} /> {t("pos.payCash")}

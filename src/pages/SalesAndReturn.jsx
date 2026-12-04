@@ -1,5 +1,5 @@
 // pages/SalesAndReturn.jsx
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Package, UserRound } from "lucide-react";
 
@@ -37,6 +37,39 @@ function SalesAndReturn() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const tenantId = getAuthTenantId(user);
+  const posElementRef = useRef(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const updateFullscreenState = () => {
+      setIsFullscreen(document.fullscreenElement === posElementRef.current);
+    };
+
+    document.addEventListener("fullscreenchange", updateFullscreenState);
+    return () => document.removeEventListener("fullscreenchange", updateFullscreenState);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const posElement = posElementRef.current;
+    if (
+      !posElement ||
+      typeof posElement.requestFullscreen !== "function" ||
+      typeof document.exitFullscreen !== "function"
+    ) {
+      notify.error(t("pos.fullscreenUnavailable"));
+      return;
+    }
+
+    try {
+      if (document.fullscreenElement === posElement) {
+        await document.exitFullscreen();
+      } else {
+        await posElement.requestFullscreen();
+      }
+    } catch {
+      notify.error(t("pos.fullscreenFailed"));
+    }
+  };
 
   // ═══════════════════════════════════════════════
   // MASTER DATA
@@ -259,6 +292,25 @@ function SalesAndReturn() {
     });
   };
 
+  const requestClear = () => {
+    const hasUnsavedWork =
+      cartItems.some((item) => !item.isVoid) ||
+      isEditing ||
+      returnLoaded ||
+      Boolean(foundSale) ||
+      Boolean(saleData.customerId) ||
+      Boolean(saleData.salesPersonId) ||
+      Boolean(saleData.comments?.trim());
+
+    if (!hasUnsavedWork) {
+      if (mode === "return") clearReturnTransaction();
+      else resetAll();
+      return;
+    }
+
+    setConfirmState({ isOpen: true, type: "clear", payload: mode });
+  };
+
   const applyModeSwitch = (nextMode) => {
     if (nextMode === "sale") {
       resetAll();
@@ -388,6 +440,10 @@ function SalesAndReturn() {
       saveSale();
     } else if (type === "hold") {
       confirmHold();
+    } else if (type === "clear") {
+      setConfirmState({ isOpen: false, type: null, payload: null });
+      if (confirmState.payload === "return") clearReturnTransaction();
+      else resetAll();
     } else if (type === "switchMode") {
       setConfirmState({ isOpen: false, type: null, payload: null });
       applyModeSwitch(confirmState.payload);
@@ -558,14 +614,29 @@ function SalesAndReturn() {
     { key: "email", label: "Email" },
   ];
 
+  const isPosModalOpen =
+    showProductModal ||
+    Boolean(showPaymentModal) ||
+    showCreditModal ||
+    showCustomerModal ||
+    showSalesPersonModal ||
+    showInvoiceModal ||
+    showSalesSearch ||
+    showReturnsSearch ||
+    showHeldModal ||
+    confirmState.isOpen ||
+    Boolean(quickAddType);
+
   // ═══════════════════════════════════════════════
   // RENDER
   // ═══════════════════════════════════════════════
   return (
-    <div className="pos-fullscreen">
+    <div className="pos-fullscreen" ref={posElementRef}>
       <POSHeader
         mode={mode}
         isEditing={isEditing}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={toggleFullscreen}
         saleData={saleData}
         products={products}
         onSelectMode={requestModeSwitch}
@@ -684,11 +755,12 @@ function SalesAndReturn() {
   setSaleData={setSaleData}
   resetAll={resetAll}
   onOpenHeldSales={() => setShowHeldModal(true)}
-  onClear={mode === "return" ? clearReturnTransaction : resetAll}
+  onClear={requestClear}
   cartItems={cartItems}
   processTransaction={handlePOSProcessTransaction}
   processReturn={processReturn}
   handleHold={handleHold}
+  isModalOpen={isPosModalOpen}
 />
       
       
@@ -758,6 +830,8 @@ function SalesAndReturn() {
         title={
           confirmState.type === "exit"
             ? "Exit POS?"
+            : confirmState.type === "clear"
+            ? t("pos.clearConfirmTitle")
             : confirmState.type === "switchMode"
             ? "Discard current transaction?"
             : confirmState.type === "processSale"
@@ -767,6 +841,12 @@ function SalesAndReturn() {
         message={
           confirmState.type === "exit"
             ? `You have ${cartItems.length} item(s) in the cart.\n\nExiting will clear the cart. Continue?`
+            : confirmState.type === "clear"
+            ? t(
+                confirmState.payload === "return"
+                  ? "pos.clearConfirmReturn"
+                  : "pos.clearConfirmSale"
+              )
             : confirmState.type === "switchMode"
             ? `Switching modes will clear the current ${
                 mode === "sale" ? "sale" : "return or exchange"
@@ -783,6 +863,8 @@ function SalesAndReturn() {
         confirmText={
           confirmState.type === "exit"
             ? "Exit"
+            : confirmState.type === "clear"
+            ? t("pos.clear")
             : confirmState.type === "switchMode"
             ? "Discard and switch"
             : confirmState.type === "processSale"
@@ -792,6 +874,8 @@ function SalesAndReturn() {
         variant={
           confirmState.type === "exit"
             ? "danger"
+            : confirmState.type === "clear"
+            ? "warning"
             : confirmState.type === "switchMode"
             ? "warning"
             : confirmState.type === "processSale"

@@ -455,6 +455,24 @@
     "selectCustomerFirst": "پہلے گاہک منتخب کریں۔ واک اِن گاہک کو ادھار نہیں دیا جا سکتا۔",
     "confirmDigital": "ڈیجیٹل ادائیگی کی تصدیق کریں",
     "confirmUdhaar": "ادھار کی تصدیق کریں",
-    "walkIn": "عام گاہک"
+    "walkIn": "عام گاہک",
+    "paymentRequiresItems": "ادائیگی سے پہلے کوئی شے شامل کریں۔",
+    "clearConfirmTitle": "کیا یہ لین دین صاف کرنا ہے؟",
+    "clearConfirmSale": "اس سے موجودہ فروخت کی اشیا اور تفصیلات حذف ہو جائیں گی۔",
+    "clearConfirmReturn": "اس سے منتخب کردہ تمام واپسی یا تبدیلی کی اشیا حذف ہو جائیں گی۔",
+    "shortcuts": "شارٹ کٹس",
+    "keyboardShortcuts": "کی بورڈ شارٹ کٹس",
+    "shortcutsDescription": "عام POS کام تیزی سے کرنے کے لیے یہ کیز استعمال کریں۔",
+    "shortcutCash": "نقد ادائیگی کھولیں (فروخت موڈ)",
+    "shortcutDigital": "کارڈ / QR ادائیگی کھولیں (فروخت موڈ)",
+    "shortcutAddProduct": "درست بارکوڈ یا واحد تلاش کا نتیجہ شامل کریں",
+    "shortcutFindReturn": "واپسی کی انوائس تلاش کریں",
+    "shortcutsModeNote": "F1 اور F2 ادائیگی کے ڈائیلاگ کھولتے ہیں؛ وہاں ادائیگی کی تصدیق کریں۔ Enter مصنوعات کی تلاش یا واپسی کے انوائس خانے میں کام کرتا ہے۔",
+    "fullscreen": "فل اسکرین",
+    "exitFullscreen": "فل اسکرین سے باہر جائیں",
+    "enterFullscreen": "فل اسکرین میں جائیں",
+    "pressEscToExit": "باہر آنے کے لیے Esc دبائیں",
+    "fullscreenUnavailable": "اس براؤزر میں فل اسکرین دستیاب نہیں۔",
+    "fullscreenFailed": "فل اسکرین تبدیل نہیں ہو سکی۔"
   }
 }

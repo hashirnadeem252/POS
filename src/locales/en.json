@@ -455,6 +455,24 @@
     "selectCustomerFirst": "Please select a customer first. Udhaar cannot be given to a walk-in customer.",
     "confirmDigital": "Confirm Digital Payment",
     "confirmUdhaar": "Confirm Udhaar",
-    "walkIn": "Walk-in"
+    "walkIn": "Walk-in",
+    "paymentRequiresItems": "Add an item before taking payment.",
+    "clearConfirmTitle": "Clear this transaction?",
+    "clearConfirmSale": "This will remove the current sale items and details.",
+    "clearConfirmReturn": "This will remove all selected return or exchange items.",
+    "shortcuts": "Shortcuts",
+    "keyboardShortcuts": "Keyboard shortcuts",
+    "shortcutsDescription": "Use these keys to speed up common POS tasks.",
+    "shortcutCash": "Open cash payment (sales mode)",
+    "shortcutDigital": "Open card / QR payment (sales mode)",
+    "shortcutAddProduct": "Add an exact barcode or single search result",
+    "shortcutFindReturn": "Search for a return invoice",
+    "shortcutsModeNote": "F1 and F2 open payment dialogs; confirm payment there. Enter works in the product search or return invoice field.",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "enterFullscreen": "Enter fullscreen",
+    "pressEscToExit": "Press Esc to exit",
+    "fullscreenUnavailable": "Fullscreen mode is not available in this browser.",
+    "fullscreenFailed": "Could not change fullscreen mode."
   }
 }

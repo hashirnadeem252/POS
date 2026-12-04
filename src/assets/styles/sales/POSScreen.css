@@ -64,6 +64,266 @@
     white-space: nowrap;
 }
 
+.pos-header-right {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+.pos-header-right > .btn,
+.pos-header-right .low-stock-alert,
+.pos-header-right .master-data-sync-status {
+    flex: 0 0 auto;
+}
+
+.pos-header-right .master-data-sync-connection,
+.pos-header-right .master-data-sync-last-updated {
+    display: none;
+}
+
+.pos-fullscreen-hint {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border: 1px solid #dce5eb;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pos-header-right > .btn,
+.pos-header-right .low-stock-alert-trigger,
+.pos-header-right .master-data-sync-connection,
+.pos-header-right .master-data-sync-refresh {
+    height: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+}
+
+.pos-header-right .master-data-sync-refresh {
+    width: 40px;
+}
+
+.pos-header-center .mode-btn {
+    flex: 0 0 190px;
+    width: 190px;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.pos-header-right .pos-header-icon-button {
+    position: relative;
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid #dce5eb;
+    border-radius: 10px;
+    background: #fff;
+    color: #475569;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.pos-header-right .pos-header-icon-button:hover {
+    border-color: #9bd5ce;
+    background: #effaf8;
+    color: var(--color-primary-dark, #0f766e);
+    box-shadow: 0 3px 8px rgba(15, 118, 110, 0.12);
+    transform: translateY(-1px);
+}
+
+.pos-header-right .pos-header-icon-button:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.pos-header-right .pos-header-icon-button[aria-pressed="true"] {
+    border-color: #99c9c4;
+    background: #e8f7f5;
+    color: var(--color-primary-dark, #0f766e);
+}
+
+.pos-header-right .pos-header-icon-button:focus-visible {
+    outline: 3px solid rgba(13, 148, 136, 0.25);
+    outline-offset: 2px;
+}
+
+.pos-header-right .pos-header-icon-button::after {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10002;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    background: #172033;
+    color: #fff;
+    content: attr(data-tooltip);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-3px);
+    transition: opacity 120ms ease, visibility 120ms ease, transform 120ms ease;
+}
+
+.pos-header-right .pos-header-icon-button:hover::after,
+.pos-header-right .pos-header-icon-button:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.pos-bottom-actions .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: saturate(0.65);
+    transform: none;
+    box-shadow: none;
+}
+
+html[dir="rtl"] .pos-header-right .pos-header-icon-button::after {
+    right: auto;
+    left: 0;
+}
+
+.pos-shortcuts-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.pos-shortcuts-dialog {
+    width: min(100%, 440px);
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+    color: #1e293b;
+}
+
+.pos-shortcuts-heading,
+.pos-shortcuts-heading > div {
+    display: flex;
+    align-items: center;
+}
+
+.pos-shortcuts-heading {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pos-shortcuts-heading > div {
+    gap: 10px;
+}
+
+.pos-shortcuts-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pos-shortcuts-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e8f7f5;
+    color: var(--color-primary-dark, #0f766e);
+}
+
+.pos-shortcuts-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    cursor: pointer;
+}
+
+.pos-shortcuts-close:hover {
+    background: #e2e8f0;
+}
+
+.pos-shortcuts-intro,
+.pos-shortcuts-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pos-shortcuts-intro {
+    margin: 14px 0 12px;
+}
+
+.pos-shortcuts-list {
+    display: grid;
+    gap: 8px;
+}
+
+.pos-shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e8edf2;
+    border-radius: 9px;
+    background: #f8fafc;
+    font-size: 13px;
+}
+
+.pos-shortcut-row kbd {
+    min-width: 48px;
+    padding: 4px 8px;
+    border: 1px solid #cbd5e1;
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.pos-shortcuts-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .pos-fullscreen-hint {
+        padding: 3px 6px;
+        font-size: 10px;
+    }
+
+    .pos-shortcuts-dialog {
+        padding: 18px;
+    }
+}
+
 /* Cart: table scrolls both ways inside its own box */
 .cart-items-container {
     overflow: auto;
@@ -523,6 +783,7 @@
 
     .mode-btn {
         flex: 1;
+        width: auto;
         justify-content: center;
         padding: 8px 10px;
         font-size: 14px;
@@ -716,6 +977,23 @@
     .pos-header-center {
         order: 0;
         width: auto;
+    }
+}
+
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 768px) {
+    .pos-header-center {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .mode-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 6px 10px;
+        justify-content: center;
+        white-space: nowrap;
     }
 }
 

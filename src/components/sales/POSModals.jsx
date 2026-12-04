@@ -196,7 +196,7 @@ function POSModals({
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", marginBottom: "24px" }}>
-              <button onClick={() => { setCashReceived(totalAmount.toString()); submitCashPayment(totalAmount); }} style={{ padding: "12px", borderRadius: "8px", border: "1px solid #EAEDF2", background: "#fff", fontWeight: 600, cursor: "pointer" }}>{t("pos.exact")}</button>
+              <button onClick={() => handleQuickCash(totalAmount)} style={{ padding: "12px", borderRadius: "8px", border: "1px solid #EAEDF2", background: "#fff", fontWeight: 600, cursor: "pointer" }}>{t("pos.exact")}</button>
               <button onClick={() => handleQuickCash(500)} style={{ padding: "12px", borderRadius: "8px", border: "1px solid #EAEDF2", background: "#fff", fontWeight: 600, cursor: "pointer" }}>Rs 500</button>
               <button onClick={() => handleQuickCash(1000)} style={{ padding: "12px", borderRadius: "8px", border: "1px solid #EAEDF2", background: "#fff", fontWeight: 600, cursor: "pointer" }}>Rs 1000</button>
               <button onClick={() => handleQuickCash(2000)} style={{ padding: "12px", borderRadius: "8px", border: "1px solid #EAEDF2", background: "#fff", fontWeight: 600, cursor: "pointer" }}>Rs 2000</button>
