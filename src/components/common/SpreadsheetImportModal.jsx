@@ -4,6 +4,7 @@ import {
   downloadCsv,
   downloadCsvTemplate,
   MAX_IMPORT_FILE_SIZE,
+  MAX_IMPORT_ROWS,
   prepareImportRows,
   readImportFile,
 } from "../../utils/spreadsheetImport";
@@ -39,6 +40,7 @@ export default function SpreadsheetImportModal({
   templateName,
   fields,
   existingRecords = [],
+  maxRows = MAX_IMPORT_ROWS,
 }) {
   const [fileName, setFileName] = useState("");
   const [rows, setRows] = useState(null);
@@ -87,7 +89,7 @@ export default function SpreadsheetImportModal({
         throw new Error("File is too large. Maximum size is 5 MB.");
       }
       const matrix = await readImportFile(file);
-      setRows(prepareImportRows(matrix, fields, existingRecords));
+      setRows(prepareImportRows(matrix, fields, existingRecords, maxRows));
     } catch (error) {
       setParseError(error.message || "Could not read this spreadsheet.");
     } finally {
@@ -234,7 +236,12 @@ export default function SpreadsheetImportModal({
           />
         </label>
         <p style={{ margin: "6px 0 0", fontSize: 12, color: "#64748B" }}>
-          {fileName || "Maximum 5 MB; up to 500 non-empty rows per import. Legacy .xls is not supported."}
+          {fileName ||
+            `Maximum 5 MB; ${
+              maxRows === null
+                ? "no row limit"
+                : `up to ${maxRows} non-empty rows per import`
+            }. Legacy .xls is not supported.`}
         </p>
 
         {busy && (

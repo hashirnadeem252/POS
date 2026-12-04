@@ -194,6 +194,7 @@ function SalesAndReturn() {
   // ═══════════════════════════════════════════════
   const {
     cartItems,
+    cartScrollRequest,
     setCartItems,
     selectedProductIds,
     setSelectedProductIds,
@@ -733,6 +734,7 @@ function SalesAndReturn() {
             mode={mode}
             isManualReturn={isManualReturn}
             cartItems={cartItems}
+            cartScrollRequest={cartScrollRequest}
             activeCount={activeCount}
             voidedCount={voidedCount}
             returnCount={returnCount}

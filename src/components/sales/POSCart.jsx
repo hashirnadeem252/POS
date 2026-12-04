@@ -1,5 +1,5 @@
 // components/sales/POSCart.jsx
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ShoppingCart,
   RotateCcw,
@@ -19,6 +19,7 @@ import EmptyState from "../common/EmptyState";
 function POSCart({
   mode,
   cartItems,
+  cartScrollRequest,
   activeCount,
   voidedCount,
   returnCount,
@@ -37,6 +38,17 @@ function POSCart({
   const { formatCurrency } = useSettings();
   const [expandedItems, setExpandedItems] = useState(() => new Set());
   const [discountEditorKey, setDiscountEditorKey] = useState(null);
+  const cartItemsContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (!cartScrollRequest) return;
+
+    const container = cartItemsContainerRef.current;
+    const row = container?.querySelector(
+      `[data-cart-product-id="${cartScrollRequest.productId}"]`
+    );
+    row?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [cartScrollRequest]);
 
   const toggleItemOptions = (rowKey) => {
     const isClosing = expandedItems.has(rowKey);
@@ -100,7 +112,7 @@ function POSCart({
       </div>
 
       {/* Items */}
-      <div className="cart-items-container">
+      <div className="cart-items-container" ref={cartItemsContainerRef}>
         {cartItems.length === 0 ? (
           <EmptyState
             icon={<ShoppingCart size={36} strokeWidth={1.25} />}
@@ -146,7 +158,10 @@ function POSCart({
 
                 return (
                   <Fragment key={rowKey}>
-                    <tr className={isVoided ? "voided-row" : ""}>
+                    <tr
+                      data-cart-product-id={item.productId}
+                      className={isVoided ? "voided-row" : ""}
+                    >
                       <td className="cell-index">{index + 1}</td>
 
                       <td className="cell-product">

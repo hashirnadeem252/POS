@@ -76,7 +76,12 @@ export async function readImportFile(file) {
   throw new Error("Use a .csv or .xlsx file. Legacy .xls files are not supported.");
 }
 
-export function prepareImportRows(matrix, fields, existingRecords = []) {
+export function prepareImportRows(
+  matrix,
+  fields,
+  existingRecords = [],
+  maxRows = MAX_IMPORT_ROWS
+) {
   if (!Array.isArray(matrix) || matrix.length < 2) {
     throw new Error("The file must contain column headers and at least one data row.");
   }
@@ -114,8 +119,10 @@ export function prepareImportRows(matrix, fields, existingRecords = []) {
     .filter(({ values }) => values.some((value) => value !== ""));
 
   if (rows.length === 0) throw new Error("The file contains no data rows.");
-  if (rows.length > MAX_IMPORT_ROWS) {
-    throw new Error(`The file has ${rows.length} rows. Import up to ${MAX_IMPORT_ROWS} rows at a time.`);
+  if (maxRows !== null && rows.length > maxRows) {
+    throw new Error(
+      `The file has ${rows.length} rows. Import up to ${maxRows} rows at a time.`
+    );
   }
 
   const uniqueValues = new Map(

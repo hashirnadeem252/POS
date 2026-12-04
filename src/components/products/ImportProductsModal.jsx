@@ -46,6 +46,7 @@ export default function ImportProductsModal({
       templateName="product_import_template.csv"
       fields={productImportFields}
       existingRecords={existingProducts}
+      maxRows={null}
     />
   );
 }

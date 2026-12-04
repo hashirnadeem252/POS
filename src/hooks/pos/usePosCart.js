@@ -11,6 +11,7 @@ export function usePosCart({
 }) {
   const [cartItems, setCartItems] = useState([]);
   const [selectedProductIds, setSelectedProductIds] = useState([]);
+  const [cartScrollRequest, setCartScrollRequest] = useState(null);
 
   const calculateTotals = useCallback((items, transactionMode = mode) => {
     const active = items.filter(
@@ -134,6 +135,10 @@ export function usePosCart({
             ? prev
             : [...prev, product.productId]
         );
+        setCartScrollRequest((request) => ({
+          productId: product.productId,
+          requestId: (request?.requestId || 0) + 1,
+        }));
         return;
       }
 
@@ -269,6 +274,10 @@ export function usePosCart({
             ? prev
             : [...prev, product.productId]
         );
+        setCartScrollRequest((request) => ({
+          productId: product.productId,
+          requestId: (request?.requestId || 0) + 1,
+        }));
       }
     },
     [mode, foundSale, isManualReturn, products]
@@ -545,6 +554,7 @@ export function usePosCart({
 
   return {
     cartItems,
+    cartScrollRequest,
     setCartItems,
     calculateTotals,
     selectedProductIds,
