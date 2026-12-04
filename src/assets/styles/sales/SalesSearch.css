@@ -46,6 +46,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
 }
 
 .sales-search-header .header-left h1 {
@@ -108,6 +109,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
 }
 
 /* ========================================
@@ -406,9 +410,13 @@
 /* ========================================
    BUTTONS
    ======================================== */
-.btn {
+.sales-search-fullscreen .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
   gap: 6px;
   padding: 8px 20px;
   border: none;
@@ -420,48 +428,87 @@
   font-family: inherit;
 }
 
-.btn-sm {
+.sales-search-fullscreen .btn svg {
+  flex: 0 0 auto;
+}
+
+.sales-search-fullscreen .btn-sm {
   padding: 5px 12px;
   font-size: 12px;
 }
 
-.btn-outline {
+.sales-search-fullscreen .btn-outline {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-text-primary);
 }
 
-.btn-outline:hover {
+.sales-search-fullscreen .btn-outline:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
   background: var(--color-background);
 }
 
-.btn-primary {
+.sales-search-fullscreen .btn-primary {
   background: var(--color-primary);
   color: white;
 }
 
-.btn-primary:hover {
+.sales-search-fullscreen .btn-primary:hover {
   background: var(--color-primary-dark);
 }
 
-.btn-danger {
+.sales-search-fullscreen .btn-danger {
   background: var(--color-danger);
   color: white;
 }
 
-.btn-danger:hover {
+.sales-search-fullscreen .btn-danger:hover {
   background: #a82e29;
 }
 
-.btn-warning {
+.sales-search-fullscreen .btn-warning {
   background: var(--color-warning);
   color: white;
 }
 
-.btn-warning:hover {
+.sales-search-fullscreen .btn-warning:hover {
   background: #9a641a;
+}
+
+.sales-search-fullscreen .table-toolbar,
+.sales-search-fullscreen .toolbar-left,
+.sales-search-fullscreen .toolbar-right {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sales-search-fullscreen .table-toolbar .toolbar-btn {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.sales-search-fullscreen .table-wrapper .action-buttons {
+  flex-wrap: wrap;
+  min-width: 140px;
+}
+
+.sales-search-fullscreen .table-wrapper .action-buttons .btn {
+  flex: 0 0 32px;
+  min-height: 32px;
+  padding: 6px;
+}
+
+.sales-search-fullscreen .sales-detail-header > div:first-child {
+  min-width: 0;
+}
+
+.sales-search-fullscreen .sales-detail-header h2 {
+  overflow-wrap: anywhere;
 }
 
 /* ========================================
@@ -524,6 +571,10 @@
   .sales-search-header .header-left {
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  .sales-search-fullscreen .table-toolbar .toolbar-btn {
+    flex: 1 1 100px;
   }
 
   .sales-search-content {

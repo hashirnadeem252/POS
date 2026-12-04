@@ -2,7 +2,7 @@ import logoIcon from "../../assets/images/logo-icon.png";
 
 export default function BrandLogo({ variant = "full" }) {
   if (variant === "compact") {
-    return <img src={logoIcon} alt="SaleKhata" style={{ height: 32 }} />;
+    return <img src={logoIcon} alt="Ledgers Cloud" style={{ height: 32 }} />;
   }
 
   if (variant === "auth") {
@@ -13,10 +13,9 @@ export default function BrandLogo({ variant = "full" }) {
         </span>
         <span className="brand-logo-auth-type">
           <span className="brand-logo-auth-wordmark">
-            <span>Sale</span>
-            <span>Khata</span>
+            <span>Ledgers</span>
+            <span>Cloud</span>
           </span>
-          <span className="brand-logo-auth-urdu">کھاتہ</span>
         </span>
       </div>
     );
@@ -30,10 +29,9 @@ export default function BrandLogo({ variant = "full" }) {
         </span>
         <span className="brand-logo-sidebar-type">
           <span className="brand-logo-sidebar-wordmark">
-            <span>Sale</span>
-            <span>Khata</span>
+            <span>Ledgers</span>
+            <span>Cloud</span>
           </span>
-          <span className="brand-logo-sidebar-urdu">کھاتہ</span>
         </span>
       </div>
     );
@@ -41,21 +39,10 @@ export default function BrandLogo({ variant = "full" }) {
 
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <img src={logoIcon} alt="SaleKhata Icon" style={{ height: 40 }} />
+      <img src={logoIcon} alt="Ledgers Cloud Icon" style={{ height: 40 }} />
       <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.1 }}>
         <span style={{ fontSize: 16, fontWeight: 700, color: "#0D9488" }}>
-          Sale
-        </span>
-        <span
-          style={{
-            fontSize: 16,
-            fontWeight: 600,
-            color: "#12203A",
-            fontFamily: "'Noto Nastaliq Urdu', serif",
-            marginTop: 2,
-          }}
-        >
-          کھاتہ
+          Ledgers Cloud
         </span>
       </div>
     </div>

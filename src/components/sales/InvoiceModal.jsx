@@ -20,7 +20,7 @@ function InvoiceModal({ isOpen, onClose, saleData }) {
 
 const handleWhatsAppShare = () => {
     if (!saleData) return;
-    let text = `*${settings.storeName || "SaleKhata"}*\n`;
+    let text = `*${settings.storeName || "Ledgers Cloud"}*\n`;
     if (settings.receiptHeader) text += `${settings.receiptHeader}\n`;
     if (settings.storeAddress) text += `${settings.storeAddress}\n`;
     if (settings.storePhone) text += `Ph: ${settings.storePhone}\n`;
@@ -276,7 +276,7 @@ const handleWhatsAppShare = () => {
 
             <div className="footer" style={{ textAlign: "center", marginTop: "16px" }}>
               <p style={{ fontWeight: "bold", fontSize: "11px", margin: "0 0 4px 0" }}>{settings.receiptFooter || "Thank you for your business!"}</p>
-              <p style={{ margin: 0, fontSize: "10px", color: "#555" }}>Powered by SaleKhata</p>
+              <p style={{ margin: 0, fontSize: "10px", color: "#555" }}>Powered by Ledgers Cloud</p>
             </div>
           </div>
         </div>

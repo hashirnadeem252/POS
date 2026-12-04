@@ -112,7 +112,7 @@
     "restaurant": "Restaurant",
     "retailDescription": "For shops, boutiques, and everyday retail.",
     "restaurantDescription": "For cafes, restaurants, and food service.",
-    "welcomeSignup": "Welcome to SaleKhata! Your business is ready.",
+    "welcomeSignup": "Welcome to Ledgers Cloud! Your business is ready.",
     "emailRequired": "Email is required",
     "validEmail": "Please enter a valid email",
     "checkInbox": "Check your inbox",
@@ -365,8 +365,8 @@
     "multiUserText": "Assign roles for admins, managers, and cashiers with one simple login.",
     "security": "Enterprise-grade security",
     "securityText": "Session-based authentication keeps your business data safe and private.",
-    "copyright": "© {{year}} SaleKhata. All rights reserved.",
-    "previewAlt": "SaleKhata retail dashboard preview"
+    "copyright": "© {{year}} Ledgers Cloud. All rights reserved.",
+    "previewAlt": "Ledgers Cloud retail dashboard preview"
   },
   "pos": {
     "sales": "Sales",

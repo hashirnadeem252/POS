@@ -89,7 +89,7 @@ export default function Welcome() {
                 <span className="welcome-mockup-dot" />
                 <span className="welcome-mockup-url">
                   <ShieldCheck size={11} strokeWidth={2} />
-                  SaleKhata <span>{t("landing.workspace")}</span>
+                  Ledgers Cloud <span>{t("landing.workspace")}</span>
                 </span>
               </div>
               <div className="welcome-mockup-body">

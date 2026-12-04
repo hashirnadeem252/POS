@@ -10,14 +10,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['logo-icon.png', 'favicon.svg'],
       manifest: {
-        name: 'SaleKhata — Retail POS',
-        short_name: 'SaleKhata',
+        name: 'Ledgers Cloud — Retail POS',
+        short_name: 'Ledgers Cloud',
         theme_color: '#0D9488',
         background_color: '#ffffff',
         icons: [
           {
             src: '/logo-icon.png',
-            sizes: '1254x1254',
+            sizes: '1024x1024',
             type: 'image/png',
             purpose: 'any',
           },

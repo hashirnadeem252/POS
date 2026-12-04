@@ -1,8 +1,8 @@
-# SaleKhata POS — Project Architecture
+# Ledgers Cloud POS — Project Architecture
 
 ## 1. Overview
 
-SaleKhata POS is a React 19 single-page application for retail operations. It is built with Vite and provides authentication, POS/sales, sales returns, purchases, GRN, product and party management, barcode generation, dashboards, settings, users, customer ledgers, end-of-day processing, and offline support.
+Ledgers Cloud POS is a React 19 single-page application for retail operations. It is built with Vite and provides authentication, POS/sales, sales returns, purchases, GRN, product and party management, barcode generation, dashboards, settings, users, customer ledgers, end-of-day processing, and offline support.
 
 The frontend communicates with an ASP.NET-style REST API at `https://localhost:7219` and uses Dexie/IndexedDB for tenant-scoped local caching and pending sale synchronization.
 

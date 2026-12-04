@@ -6,7 +6,7 @@ import { useAuth } from "../hooks/auth/useAuth"; // ✅ Import useAuth
 const SettingsContext = createContext(null);
 
 const DEFAULT_SETTINGS = {
-  storeName: "SaleKhata",
+  storeName: "Ledgers Cloud",
   storeAddress: null,
   storePhone: null,
   storeEmail: null,
